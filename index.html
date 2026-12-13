@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line in AR</title>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4/dist/model-viewer.min.js"></script>
+<style>
+  :root { --or:#FF6B2C; --gold:#FFC83D; --bg:#15121A; --panel:#221D29; --panel2:#2D2635; --ink:#F4EFEA; --mid:#A79FAE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+  main { max-width:980px; margin:0 auto; padding:16px; }
+  h1 { margin:6px 0 2px; font-size:2rem; font-weight:900; background:linear-gradient(90deg,var(--or),var(--gold)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub { color:var(--mid); margin:0 0 14px; }
+  model-viewer { width:100%; height:62vh; min-height:360px; background:var(--panel); border-radius:16px; --poster-color:transparent; }
+  .arbtn { position:absolute; left:50%; bottom:16px; transform:translateX(-50%); background:linear-gradient(90deg,var(--or),var(--gold)); color:#1A1208; border:0; border-radius:14px; padding:14px 22px; font:inherit; font-weight:900; letter-spacing:.04em; }
+  .note { color:var(--mid); font-size:.85rem; margin:8px 2px 0; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px; }
+  .card { background:var(--panel); border-radius:16px; padding:14px 16px; }
+  .card h2 { margin:0 0 8px; font-size:1rem; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); }
+  ol { margin:0; padding-left:20px; line-height:1.5; }
+  li { margin:4px 0; }
+  .key { display:grid; grid-template-columns:18px 1fr; gap:6px 10px; align-items:center; font-size:.92rem; }
+  .sw { width:16px; height:16px; border-radius:4px; }
+  @media (max-width:640px) { .grid { grid-template-columns:1fr; } h1 { font-size:1.6rem; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>LINE IN AR</h1>
+  <p class="sub">A two-island assembly line. Put it on the floor and walk around it.</p>
+
+  <model-viewer src="line.glb" ios-src="line.usdz" alt="3D model of a two-island assembly line"
+                ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="auto"
+                camera-controls touch-action="pan-y" shadow-intensity="1" exposure="0.85" tone-mapping="neutral"
+                camera-orbit="15deg 58deg 62%" min-camera-orbit="auto auto 0.8m" max-camera-orbit="auto 85deg 8m" interaction-prompt="none">
+    <button slot="ar-button" class="arbtn">View in your room</button>
+  </model-viewer>
+  <p class="note">On a laptop, drag to turn the model. On a phone, tap <b>View in your room</b>, point the camera at the floor, then walk round it. Pinch to make it bigger or smaller.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Your tasks</h2>
+      <ol>
+        <li>Follow one product from <b>Inload front</b> to <b>Output</b>. List the stations in the order it visits them.</li>
+        <li>How many times does each product cross between the two islands? What carries it?</li>
+        <li>Where is there room for parts to wait? Where would a queue build up if the robot is slow?</li>
+        <li>If you could move one station, which would you move to shorten the robot's trips? Why?</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2>Key</h2>
+      <div class="key">
+        <span class="sw" style="background:#2F6FDB"></span><span>Inload (magazine) station</span>
+        <span class="sw" style="background:#7B4FC9"></span><span>Branch: hands parts to or from the robot</span>
+        <span class="sw" style="background:#1A9E8F"></span><span>Inspection</span>
+        <span class="sw" style="background:#E8731A"></span><span>Drilling</span>
+        <span class="sw" style="background:#C0392B"></span><span>Press</span>
+        <span class="sw" style="background:#6B6B6B"></span><span>Output</span>
+        <span class="sw" style="background:#3A3A3A"></span><span>Conveyor</span>
+        <span class="sw" style="background:#F2B705"></span><span>Robot and its route between islands</span>
+      </div>
+      <p class="note">Simplified model: the layout follows the simulation model, scaled to fit a room. Sizes are not to scale.</p>
+    </div>
+  </div>
+</main>
+<script>
+  // narrow phone screens need the camera further back to fit both islands
+  const mv = document.querySelector("model-viewer");
+  if (window.innerWidth < 640) mv.setAttribute("camera-orbit", "15deg 58deg 82%");
+</script>
+</body>
+</html>
